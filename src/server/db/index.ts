@@ -12,7 +12,12 @@ const globalForDb = globalThis as unknown as {
   conn: postgres.Sql | undefined;
 };
 
-const conn = globalForDb.conn ?? postgres(env.DATABASE_URL);
+/**
+ * `prepare: false` keeps the client safe on Supabase's transaction pooler
+ * (port 6543, pgbouncer), where prepared statements break. Harmless on the
+ * session pooler and on direct/local Postgres.
+ */
+const conn = globalForDb.conn ?? postgres(env.DATABASE_URL, { prepare: false });
 if (env.NODE_ENV !== "production") globalForDb.conn = conn;
 
 export const db = drizzle(conn, { schema });

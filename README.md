@@ -40,6 +40,11 @@ pnpm dev
 
 Acceptance gate: `./scripts/smoke.sh` (production build + Playwright smoke).
 
+Deploying to Vercel + Supabase: follow
+[`/docs/deploying`](content/docs/deploying.mdx) — including `pnpm db:lock`,
+which enables deny-by-default RLS so Supabase's REST API can't read the
+Drizzle-owned tables (the app itself is unaffected).
+
 ## Deleting a module
 
 Full walkthrough in [`/docs/deleting-modules`](content/docs/deleting-modules.mdx)
@@ -75,6 +80,7 @@ Grep for the module tags — every file and code section carries one:
 | ----------------------------------------------------------------------- | ----------------------------- |
 | `pnpm dev` / `pnpm build` / `pnpm preview`                              | develop / build / build+serve |
 | `pnpm db:push` / `db:generate` / `db:migrate` / `db:studio` / `db:seed` | Drizzle                       |
+| `pnpm db:lock`                                                          | enable RLS on all app tables  |
 | `pnpm lint` / `typecheck` / `format`                                    | quality                       |
 | `pnpm smoke` / `./scripts/smoke.sh`                                     | Playwright acceptance         |
 

@@ -1,4 +1,10 @@
 {
   "title": "Documentation",
-  "pages": ["index", "getting-started", "deleting-modules", "debugging"]
+  "pages": [
+    "index",
+    "getting-started",
+    "deleting-modules",
+    "debugging",
+    "deploying"
+  ]
 }

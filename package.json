@@ -21,7 +21,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "postinstall": "fumadocs-mdx",
-    "db:seed": "tsx src/server/db/seed.ts"
+    "db:seed": "tsx src/server/db/seed.ts",
+    "db:lock": "tsx src/server/db/lock-rls.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",

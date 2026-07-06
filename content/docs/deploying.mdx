@@ -1,0 +1,69 @@
+---
+title: Deploying (Vercel + Supabase)
+description: Clone-to-production checklist
+---
+
+The template is Tier 1 by construction — serverless-only, everything on
+Vercel, Supabase as the data/auth spine. This is the full checklist.
+
+## 1. Supabase project
+
+1. Create a project at [database.new](https://database.new).
+2. Collect from **Project Settings → API**: the project URL and the anon key.
+3. Collect the **connection string** (Connect → ORMs): use the **session
+   pooler** (port 5432) or **transaction pooler** (6543) — the Drizzle client
+   ships `prepare: false`, so both work.
+
+## 2. Schema + lockdown
+
+```bash
+DATABASE_URL="<supabase-pooler-url>" pnpm db:push   # create tables
+DATABASE_URL="<supabase-pooler-url>" pnpm db:lock   # enable RLS (see below)
+DATABASE_URL="<supabase-pooler-url>" pnpm db:seed   # optional samples
+```
+
+**Why `db:lock` matters:** Supabase's REST API (PostgREST) exposes every
+`public`-schema table to holders of the anon key. The app never uses
+PostgREST — all reads go through Drizzle over `DATABASE_URL`, which owns the
+tables and bypasses non-forced RLS — so deny-by-default RLS (no policies)
+closes the REST surface with zero app impact. Re-run it after any migration
+that adds tables.
+
+## 3. Auth redirect
+
+In **Authentication → URL Configuration**, set the site URL and add
+`https://<your-domain>/auth/callback` to the redirect allow-list.
+
+## 4. Vercel project
+
+Import the repo, framework preset **Next.js**, and set the env vars:
+
+| Var                                                                                  | Required      | Notes                                                         |
+| ------------------------------------------------------------------------------------ | ------------- | ------------------------------------------------------------- |
+| `DATABASE_URL`                                                                       | ✅            | build fails env validation without it                         |
+| `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY`                         | for auth      | dashboard + login                                             |
+| `NEXT_PUBLIC_SITE_URL`                                                               | ✅            | `https://<your-domain>` — auth redirects + Stripe return URLs |
+| `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` / `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | saas/shop     | webhook endpoint: `/api/stripe/webhook`                       |
+| `RESEND_API_KEY` / `EMAIL_FROM`                                                      | email flows   |                                                               |
+| `YOUTUBE_API_KEY` / `NEXT_PUBLIC_LIVE_CHANNEL_ID` / `LIVE_COMMENTS_PASSWORD`         | live          |                                                               |
+| `DEBUG_PAGE=1`                                                                       | previews only | exposes `/debug` on that deployment                           |
+
+Unset module vars are fine — those features render their unconfigured state.
+
+## 5. Stripe (saas/shop only)
+
+1. Create prices; replace `price_REPLACE_ME_*` in
+   `src/app/(marketing)/pricing/page.tsx`.
+2. Add a webhook endpoint for `https://<your-domain>/api/stripe/webhook`
+   with `checkout.session.completed`, `customer.subscription.updated`,
+   `customer.subscription.deleted`; copy its signing secret to
+   `STRIPE_WEBHOOK_SECRET`.
+
+## 6. Verify
+
+Open `/debug` on a preview deployment (`DEBUG_PAGE=1`) — every row you
+configured should read **ok**. Then run the smoke suite against the deploy:
+
+```bash
+SMOKE_BASE_URL=https://<preview-url> pnpm smoke
+```

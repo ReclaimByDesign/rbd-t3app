@@ -30,6 +30,9 @@ export const env = createEnv({
     // shared password for posting comments (never for viewing)
     YOUTUBE_API_KEY: z.string().optional(),
     LIVE_COMMENTS_PASSWORD: z.string().optional(),
+
+    // [spine] set to "1" to expose /debug outside `pnpm dev` (preview envs)
+    DEBUG_PAGE: z.string().optional(),
   },
 
   /**
@@ -66,6 +69,7 @@ export const env = createEnv({
     EMAIL_FROM: process.env.EMAIL_FROM,
     YOUTUBE_API_KEY: process.env.YOUTUBE_API_KEY,
     LIVE_COMMENTS_PASSWORD: process.env.LIVE_COMMENTS_PASSWORD,
+    DEBUG_PAGE: process.env.DEBUG_PAGE,
     NEXT_PUBLIC_LIVE_CHANNEL_ID: process.env.NEXT_PUBLIC_LIVE_CHANNEL_ID,
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
     NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,

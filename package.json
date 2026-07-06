@@ -61,6 +61,7 @@
   "devDependencies": {
     "@playwright/test": "^1.61.1",
     "@tailwindcss/postcss": "^4.0.15",
+    "@tanstack/react-query-devtools": "^5.101.2",
     "@types/mdx": "^2.0.14",
     "@types/node": "^20.14.10",
     "@types/react": "^19.0.0",

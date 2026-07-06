@@ -78,6 +78,16 @@ Grep for the module tags — every file and code section carries one:
 | `pnpm lint` / `typecheck` / `format`                                    | quality                       |
 | `pnpm smoke` / `./scripts/smoke.sh`                                     | Playwright acceptance         |
 
+## Debugging & MCP (non-production, on by default)
+
+- **`/debug`** — module-configuration + DB-connectivity dashboard; 404s in
+  production unless `DEBUG_PAGE=1` (use on Vercel previews).
+- **React Query devtools** (dev) — every tRPC query, in `src/trpc/react.tsx`.
+- **`createDebugger("ns")`** from `~/lib/debug` — namespaced logger, no-op in
+  production; scope with `NEXT_PUBLIC_DEBUG=ns1,ns2`.
+- **`.mcp.json`** — Claude Code sessions get `next-devtools` and `playwright`
+  MCP servers out of the box. Full guide: `/docs/debugging`.
+
 ## Notes for template consumers
 
 - Stripe price IDs in `src/app/(marketing)/pricing/page.tsx` are placeholders

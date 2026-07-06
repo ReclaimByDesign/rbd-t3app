@@ -1,0 +1,54 @@
+---
+title: Debugging & MCP
+description: The non-production debugging toolkit shipped by default
+---
+
+Everything here is active **only outside production** — safe to leave in
+forked projects.
+
+## /debug dashboard
+
+Visit `/debug` in dev for a live status board: database connectivity plus the
+configured/unconfigured state of every module's env (Supabase, Stripe,
+Resend, YouTube live). It 404s in production builds unless `DEBUG_PAGE=1` is
+set — handy on Vercel **preview** deployments.
+
+## React Query devtools
+
+The TanStack Query panel (bottom corner, dev only) shows every tRPC query and
+mutation, cache state, and refetch behavior. Mounted in
+`src/trpc/react.tsx`.
+
+## tRPC loggerLink
+
+Client console logs for each tRPC call in dev (and errors in prod) — part of
+the stock T3 wiring in `src/trpc/react.tsx`.
+
+## Namespaced logger
+
+```ts
+import { createDebugger } from "~/lib/debug";
+
+const log = createDebugger("shop");
+log("cart resolved", { cartId, items: items.length });
+```
+
+No-op in production. Scope with `NEXT_PUBLIC_DEBUG=shop,live pnpm dev`
+(unset = everything).
+
+## MCP servers (`.mcp.json`)
+
+Claude Code sessions in this repo get two project-scoped MCP servers by
+default:
+
+| Server          | What it gives the agent                                             |
+| --------------- | ------------------------------------------------------------------- |
+| `next-devtools` | Next.js runtime/build introspection for debugging the app           |
+| `playwright`    | A real driven browser — navigate, click, screenshot the running app |
+
+Add per-project servers (e.g. Supabase MCP with your project ref) to
+`.mcp.json` in your fork.
+
+## Database
+
+`pnpm db:studio` opens Drizzle Studio against `DATABASE_URL`.

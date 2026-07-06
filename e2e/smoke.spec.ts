@@ -42,6 +42,12 @@ test("live page renders unconfigured [module: live]", async ({ page }) => {
   await expect(page.getByText(/live module not configured/i)).toBeVisible();
 });
 
+test("debug page is gated off in production [spine]", async ({ page }) => {
+  // Smoke runs against a production build without DEBUG_PAGE=1 → must 404.
+  const response = await page.goto("/debug");
+  expect(response?.status()).toBe(404);
+});
+
 test("login page renders [spine]", async ({ page }) => {
   await page.goto("/login");
   // CardTitle renders a div, not a heading — match by text.

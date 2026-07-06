@@ -1,0 +1,47 @@
+---
+title: Deleting modules
+description: The deletion map — remove what your project doesn't need
+---
+
+Each module is deliberately shallow-rooted. The full map also lives in the
+repo README.
+
+## Landing `[module: landing]`
+
+- Delete `src/app/(marketing)/page.tsx` (and replace with your own root page).
+- The marketing layout, header, and footer are shared chrome — keep them.
+
+## SaaS `[module: saas]`
+
+- Delete `src/app/(saas)/`, `src/app/(marketing)/pricing/`,
+  `src/app/api/stripe/checkout/` and `src/app/api/stripe/portal/`.
+- Delete `src/server/saas.ts` and `src/server/db/schema/saas.ts` (+ its line in
+  `schema/index.ts`), then `pnpm db:generate`.
+- Remove the saas case block in `src/app/api/stripe/webhook/route.ts`, the
+  `/pricing` nav entry in `site-header.tsx`, and `/dashboard` from
+  `PROTECTED_PREFIXES` in `src/lib/supabase/middleware.ts`.
+
+## Docs `[module: docs]`
+
+- Delete `src/app/docs/`, `src/app/api/search/`, `content/`,
+  `source.config.ts`, and `src/lib/source.ts`.
+- Unwrap `withMDX` in `next.config.js`, drop the `postinstall` script, remove
+  the three fumadocs lines in `src/styles/globals.css`, and
+  `pnpm remove fumadocs-core fumadocs-ui fumadocs-mdx`.
+
+## Shop `[module: shop]`
+
+- Delete `src/app/(shop)/` and `src/server/db/schema/shop.ts` (+ index line),
+  then `pnpm db:generate`.
+- Remove the shop case block in the Stripe webhook and the `/shop` nav entry.
+
+## Careers `[module: careers]`
+
+- Delete `src/app/(marketing)/careers/` and `src/server/db/schema/careers.ts`
+  (+ index line), then `pnpm db:generate`.
+- Remove the `/careers` nav entry in `site-header.tsx` and the footer link.
+
+## Auth spine
+
+Keep it unless the site is fully public: `src/lib/supabase/`,
+`src/middleware.ts`, `src/app/(auth)/`, and `src/app/auth/`.

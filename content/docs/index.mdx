@@ -1,0 +1,24 @@
+---
+title: Welcome
+description: rbd-t3app — the RbD base web template
+---
+
+This is the documentation site for **rbd-t3app**, the org's single base
+skeleton: a T3 application (Next.js + tRPC + Drizzle + Tailwind v4) carrying
+every Tier 1 capability from the skeleton evaluation as a deletable module.
+
+## Modules
+
+| Module  | Routes                          | Origin pattern                    |
+| ------- | ------------------------------- | --------------------------------- |
+| Landing | `/`, `/pricing`                 | launch-ui                         |
+| SaaS    | `/dashboard`, Stripe API routes | nextjs/saas-starter               |
+| Docs    | `/docs`                         | fumadocs                          |
+| Shop    | `/shop`, `/cart`                | vercel/commerce (Supabase-native) |
+| Careers | `/careers`                      | bordful (Supabase-native)         |
+
+## Philosophy
+
+Fork this repo, keep the modules your project needs, and delete the rest —
+each module is a route group + a schema file + a nav entry. See
+[Deleting modules](/docs/deleting-modules).

@@ -1,0 +1,16 @@
+/**
+ * Run `build` or `dev` with `SKIP_ENV_VALIDATION` to skip env validation. This is especially useful
+ * for Docker builds.
+ */
+import "./src/env.js";
+
+// [module: docs] fumadocs-mdx — delete the wrapper (export `config` directly)
+// when removing the docs module.
+import { createMDX } from "fumadocs-mdx/next";
+
+/** @type {import("next").NextConfig} */
+const config = {};
+
+const withMDX = createMDX();
+
+export default withMDX(config);

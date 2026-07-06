@@ -1,0 +1,36 @@
+---
+title: Getting started
+description: From clone to running app
+---
+
+## Prerequisites
+
+- Node 20+, pnpm 9+
+- Docker (for the local Postgres helper) or a Supabase project
+
+## Setup
+
+```bash
+pnpm install
+cp .env.example .env   # fill in what you need
+./start-database.sh    # local Postgres in Docker
+pnpm db:push           # create tables
+pnpm db:seed           # sample products + jobs
+pnpm dev
+```
+
+## Configuring modules
+
+Everything degrades gracefully when unconfigured:
+
+- **Supabase** — set `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+  to enable auth (login, signup, `/dashboard`).
+- **Stripe** — set `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, and replace the
+  `price_REPLACE_ME_*` IDs in `src/app/(marketing)/pricing/page.tsx`.
+- **Resend** — set `RESEND_API_KEY` + `EMAIL_FROM` for transactional email.
+
+## Database
+
+The schema lives in `src/server/db/schema/`, one file per module, all tables
+prefixed `rbd_t3app_` so the app can share a Postgres database. Point
+`DATABASE_URL` at Supabase Postgres in real deployments.

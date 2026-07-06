@@ -25,6 +25,11 @@ export const env = createEnv({
     // [spine] transactional email (Resend)
     RESEND_API_KEY: z.string().optional(),
     EMAIL_FROM: z.string().optional(),
+
+    // [module: live] YouTube Data API v3 (live-broadcast resolution) +
+    // shared password for posting comments (never for viewing)
+    YOUTUBE_API_KEY: z.string().optional(),
+    LIVE_COMMENTS_PASSWORD: z.string().optional(),
   },
 
   /**
@@ -39,6 +44,9 @@ export const env = createEnv({
 
     // [module: saas + shop] Stripe
     NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: z.string().optional(),
+
+    // [module: live] YouTube channel to resolve live broadcasts for
+    NEXT_PUBLIC_LIVE_CHANNEL_ID: z.string().optional(),
 
     // [spine] canonical site URL (used in auth redirects + metadata)
     NEXT_PUBLIC_SITE_URL: z.string().url().default("http://localhost:3000"),
@@ -56,6 +64,9 @@ export const env = createEnv({
     SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
     RESEND_API_KEY: process.env.RESEND_API_KEY,
     EMAIL_FROM: process.env.EMAIL_FROM,
+    YOUTUBE_API_KEY: process.env.YOUTUBE_API_KEY,
+    LIVE_COMMENTS_PASSWORD: process.env.LIVE_COMMENTS_PASSWORD,
+    NEXT_PUBLIC_LIVE_CHANNEL_ID: process.env.NEXT_PUBLIC_LIVE_CHANNEL_ID,
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
     NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
     NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY:

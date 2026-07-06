@@ -14,14 +14,15 @@ Stripe · Resend · Playwright · pnpm
 
 ## Modules
 
-| Module      | Routes                                          | Origin pattern                       | Data                |
-| ----------- | ----------------------------------------------- | ------------------------------------ | ------------------- |
-| **landing** | `/`                                             | launch-ui                            | —                   |
-| **saas**    | `/dashboard`, `/pricing`, `/api/stripe/*`       | nextjs/saas-starter                  | `schema/saas.ts`    |
-| **docs**    | `/docs`, `/api/search`                          | fumadocs                             | `content/docs/`     |
-| **shop**    | `/shop`, `/cart`                                | vercel/commerce, rebuilt on Supabase | `schema/shop.ts`    |
-| **careers** | `/careers`                                      | bordful, rebuilt on Supabase         | `schema/careers.ts` |
-| **spine**   | auth pages, `/auth/*`, middleware, tRPC example | create-t3-app                        | `schema/core.ts`    |
+| Module      | Routes                                          | Origin pattern                                  | Data                |
+| ----------- | ----------------------------------------------- | ----------------------------------------------- | ------------------- |
+| **landing** | `/`                                             | launch-ui                                       | —                   |
+| **saas**    | `/dashboard`, `/pricing`, `/api/stripe/*`       | nextjs/saas-starter                             | `schema/saas.ts`    |
+| **docs**    | `/docs`, `/api/search`                          | fumadocs                                        | `content/docs/`     |
+| **shop**    | `/shop`, `/cart`                                | vercel/commerce, rebuilt on Supabase            | `schema/shop.ts`    |
+| **careers** | `/careers`                                      | bordful, rebuilt on Supabase                    | `schema/careers.ts` |
+| **live**    | `/live`                                         | livestream.ukiahumc.org, fixed per its issue #2 | `schema/live.ts`    |
+| **spine**   | auth pages, `/auth/*`, middleware, tRPC example | create-t3-app                                   | `schema/core.ts`    |
 
 Everything degrades gracefully when unconfigured: the app builds and runs with
 no database, no Supabase, and no Stripe — each feature activates when its env
@@ -58,6 +59,9 @@ Full walkthrough in [`/docs/deleting-modules`](content/docs/deleting-modules.mdx
   `/shop` nav entry.
 - **careers** — delete `src/app/(marketing)/careers/`, `src/server/careers.ts`,
   `schema/careers.ts` (+ index line); trim the `/careers` nav entry.
+- **live** — delete `src/app/(marketing)/live/`, `src/components/live/`,
+  `src/server/live.ts`, `schema/live.ts` (+ index line); trim the `/live` nav
+  entry and the `[module: live]` env vars; `pnpm remove date-fns date-fns-tz`.
 
 After any schema deletion: `pnpm db:generate`.
 

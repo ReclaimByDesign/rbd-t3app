@@ -6,3 +6,4 @@ export * from "./core"; // [spine] profiles + t3 example posts
 export * from "./saas"; // [module: saas] teams, members, invitations, activity
 export * from "./shop"; // [module: shop] products, carts, orders
 export * from "./careers"; // [module: careers] jobs
+export * from "./live"; // [module: live] livestream comments

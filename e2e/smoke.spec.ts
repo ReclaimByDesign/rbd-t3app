@@ -34,6 +34,14 @@ test("careers render without a database [module: careers]", async ({
   await expect(page.getByRole("heading", { name: "Careers" })).toBeVisible();
 });
 
+test("live page renders unconfigured [module: live]", async ({ page }) => {
+  await page.goto("/live");
+  await expect(
+    page.getByRole("heading", { name: /live service/i }),
+  ).toBeVisible();
+  await expect(page.getByText(/live module not configured/i)).toBeVisible();
+});
+
 test("login page renders [spine]", async ({ page }) => {
   await page.goto("/login");
   // CardTitle renders a div, not a heading — match by text.

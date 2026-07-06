@@ -12,6 +12,7 @@ const NAV = [
   { href: "/shop", label: "Shop" }, // [module: shop]
   { href: "/docs", label: "Docs" }, // [module: docs]
   { href: "/careers", label: "Careers" }, // [module: careers]
+  { href: "/live", label: "Live" }, // [module: live]
 ];
 
 export async function SiteHeader() {

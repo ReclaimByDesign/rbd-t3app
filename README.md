@@ -1,10 +1,31 @@
 # rbd-t3app
 
-The RbD **base web template**: a single T3 application carrying every Tier 1
+The RbD **modular application template**: a single T3 application carrying every Tier 1
 capability from the skeleton evaluation
 (`rbd-templates/docs/07-skeleton-candidates.md`) as a **deletable module**.
-Fork it, keep what the project needs, delete the rest — configuring down beats
-building up.
+For a specialist application that needs this base, keep the modules the project
+needs and remove the rest. New client websites use the shared factory below.
+
+## New client website entry
+
+New client websites use the existing shared factory, not a new standalone
+scaffold. Read current `ReclaimByDesign/rbd-packages` default-branch source and
+`packages/project-builder/README.md` plus CLI help; verify the actual checkout
+or installed launcher's source. Run from that checkout:
+
+```sh
+node packages/project-builder/src/new-website.mjs create --request EXISTING_WORK_UUID --channel production --owner RESPONSIBLE_OWNER --template ABS_TEMPLATE_JSON --delivery ABS_DELIVERY_JSON --wait-consumer true
+```
+
+Use production for ordinary new work. Preserve the actual channel of an existing Work or saved case; use testing only for a concrete current exception, never as a new default. Production setup does not imply client contact or domain cutover.
+
+Resolve or reuse the exact website Work first. If none exists, use the existing canonical Work intake once under current task authority, then pass the returned ID. Do not create a second intake service or duplicate Work. Preserve its client/account binding, responsible owner and nonsecret profiles.
+Preserve known contacts, client stage, branding and existing work. Reconcile
+the same saved case after partial outcomes; a wait timeout is not readiness.
+Creation does not imply authority to contact or invite clients, bill them,
+subscribe them, or cut over production domains. Existing-site repairs retain
+their current source/account; specialist apps may use appropriate shared
+modules and application scaffolds. Follow current Magic and task authority.
 
 ## Stack (per `05-stack-standards.md`)
 
